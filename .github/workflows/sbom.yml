@@ -36,7 +36,9 @@ jobs:
 
       # 用 Grype 扫刚生成的 SBOM
       - name: Scan with Grype
-        uses: anchore/scan-action@v4
+        uses: anchore/scan-action@v5
         with:
           sbom: sbom.cdx.json
           output-format: table
+          severity-cutoff: high
+          fail-build: true
